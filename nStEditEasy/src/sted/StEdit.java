@@ -1,5 +1,7 @@
 package sted;
 
+import java.util.regex.Pattern;
+
 /**
  * Die Klasse <code><b>StEdit.java</b></code> enthaelt Hilfsmethoden fuer die
  * Realisierung von typischen Texteditorfunktionen. Grundkonzept dieser Klasse
@@ -63,35 +65,22 @@ public class StEdit {
      * @return Zeichenkette in der su durch se ersetzt ist
      */
     public static String ersetzen(String s, int start, String su, String se) {
-        if (s == null) {
+        if (s == null || su == null || su.isEmpty() || se == null) {
             return s;
         }
-        
-        if (su == null) {
-            return s;
-        }        
-        
-        if (se == null) {
-            return s;
-        }
-        
+
         if (start < 0 || start >= s.length()) {
             return s;
         }
-        
-        if (!s.contains(su)) {
-            return s;
-        }
-        
+
         int searchIndex = s.indexOf(su, start);
         if (searchIndex == -1) {
             return s;
         }
-        
-        String secondHalf = s.substring(searchIndex + su.length());        
+
         String firstHalf = s.substring(0, searchIndex);
-        
-        
+        String secondHalf = s.substring(searchIndex + su.length());
+
         return firstHalf + se + secondHalf;
     }
 
@@ -313,7 +302,31 @@ public class StEdit {
      * sollen
      */
     public static String format(String s, String wort) {
-        return "123";
+        if (s == null || wort == null) {
+            return null;
+        }
+
+        if (wort.isEmpty()) {
+            return s;
+        }
+
+        String[] parts = s.split("(?i)" + wort, -1);
+
+        StringBuilder resultBuilder = new StringBuilder();
+        for (int i = 0; i < parts.length; i++) {
+            if (i != 0) {
+                resultBuilder.append(wort);
+            }
+
+            resultBuilder.append(parts[i]);
+        }
+        
+        String result = resultBuilder.toString();
+        if (result.equals(s)) {
+            return s;
+        }
+
+        return result;
     }
 
     /**
@@ -343,7 +356,29 @@ public class StEdit {
      * @return Textblock aus Kommentaren
      */
     public static String comment(String txt, String com) {
-        return "123";
+        if (txt == null) {
+            return null;
+        }
+        
+        if (com == null || com.isBlank()) {
+            return txt;
+        }
+        
+        StringBuilder sb = new StringBuilder();
+        String[] parts = txt.split("\n", -1);
+        for (int i = 0; i < parts.length; i++) {
+            sb.append(com)
+              .append(" ")
+              .append(parts[i]);
+            
+            if (i == parts.length -1) {
+                continue;
+            }
+            
+            sb.append("\n");
+        }
+        
+        return sb.toString();
     }
 
     /**
@@ -360,7 +395,18 @@ public class StEdit {
      * @return die Anzahl der Zeichen der laengsten Zeile.
      */
     public static int laengsteZeile(String txt) {
-        return 123;
-    } // laengsteZeile()
-
+        if (txt == null) {
+            return -1;
+        }
+        
+        String[] lines = txt.split("\n", -1);
+        int longestLineLength = 0;
+        for (String line : lines) {
+            if (longestLineLength < line.length()) {
+                longestLineLength = line.length();
+            }
+        }
+        
+        return longestLineLength;
+    }
 }
