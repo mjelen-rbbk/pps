@@ -399,6 +399,8 @@ public class StEdit {
             return -1;
         }
         
+        //return txt.lines().max(Comperator.comparing(String::length)).get().length();
+        
         String[] lines = txt.split("\n", -1);
         int longestLineLength = 0;
         for (String line : lines) {
