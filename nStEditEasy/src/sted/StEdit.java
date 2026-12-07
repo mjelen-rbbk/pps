@@ -1,7 +1,5 @@
 package sted;
 
-import java.util.regex.Pattern;
-
 /**
  * Die Klasse <code><b>StEdit.java</b></code> enthaelt Hilfsmethoden fuer die
  * Realisierung von typischen Texteditorfunktionen. Grundkonzept dieser Klasse

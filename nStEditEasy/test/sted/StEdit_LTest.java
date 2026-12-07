@@ -17,10 +17,10 @@ import org.junit.Test;
 import org.junit.runners.MethodSorters;
 
 @FixMethodOrder(MethodSorters.NAME_ASCENDING) // Ab jUnit 4.11
-public class StEditTest_L {
+public class StEdit_LTest {
 
     /*--- generiert ---------------------------------------------*/
-    public StEditTest_L() {
+    public StEdit_LTest() {
     }
 
     @BeforeClass
